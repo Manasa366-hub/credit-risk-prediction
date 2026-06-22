@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Risk Prediction</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="card">
+
+<h1>🏦 Credit Risk Default Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<input
+type="number"
+name="age"
+placeholder="Age"
+required>
+
+<input
+type="number"
+name="income"
+placeholder="Annual Income"
+required>
+
+<input
+type="number"
+name="loan"
+placeholder="Loan Amount"
+required>
+
+<input
+type="number"
+name="score"
+placeholder="Credit Score"
+required>
+
+<button type="submit">
+Predict Risk
+</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>{{ prediction }}</h2>
+
+<h3>
+Default Probability:
+{{ probability }}%
+</h3>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
